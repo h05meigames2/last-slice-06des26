@@ -38,6 +38,16 @@ def validate(text):
         raise ValueError("entry must not contain doubled spaces")
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
+    # One voice, punch at the end: exactly one sentence, so the line
+    # cannot trail off into a second thought (judge criterion 3).
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
+    if "?" in text or "!" in text:
+        raise ValueError("entry must be exactly one sentence")
+    # Spoken by the slice itself (judge criterion 1): the line must
+    # name the slice, so it cannot be about any other topic.
+    if "slice" not in text.lower():
+        raise ValueError("entry must name the slice")
     text.encode("utf-8")  # must be valid UTF-8
     return text
 

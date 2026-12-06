@@ -68,9 +68,10 @@ python3 main.py
 MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 ```
 
-`main.py` validates the line (1-140 chars, exactly one line, no
-tabs/control characters, no doubled spaces, no leading/trailing
-whitespace), writes `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`),
-re-reads it and verifies it byte-for-byte, then prints the char and byte
-counts. Python 3 stdlib only, no network, deterministic: repeated runs
-produce byte-identical output.
+`main.py` validates the line (1-140 chars, exactly one line, exactly one
+sentence ending in a period, names the slice, no tabs/control characters,
+no doubled spaces, no leading/trailing whitespace), writes
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`), re-reads it and
+verifies it byte-for-byte, then prints the char and byte counts. Python 3
+stdlib only, no network, deterministic: repeated runs produce
+byte-identical output.
